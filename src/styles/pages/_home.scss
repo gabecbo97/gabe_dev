@@ -451,10 +451,18 @@
 
 .web-mini-card {
   padding: 20px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: rgba(255, 253, 249, 0.84);
+  border: 1px solid rgba(214, 206, 196, 0.92);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.24s ease,
+    box-shadow 0.24s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
 
   h3 {
     margin: 18px 0 10px;
