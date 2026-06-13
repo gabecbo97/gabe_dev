@@ -1,0 +1,418 @@
+:root {
+  --contact-bg: #0f0f0f;
+  --contact-bg-2: #161616;
+  --contact-surface: rgba(255, 255, 255, 0.82);
+  --contact-surface-strong: rgba(255, 255, 255, 0.94);
+  --contact-text: #f4f4f2;
+  --contact-text-soft: #d7d7d2;
+  --contact-text-muted: #a3a39d;
+  --contact-line: rgba(255, 255, 255, 0.12);
+  --contact-outline: rgba(255, 255, 255, 0.1);
+  --contact-radius-panel: 42px;
+  --contact-radius-full: 999px;
+  --contact-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  --contact-font: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.contactCtaSection {
+  background: #ececec;
+  padding: 20px 24px 28px;
+}
+
+.contactPanel {
+  position: relative;
+  min-height: min(920px, 94vh);
+  border-radius: var(--contact-radius-panel);
+  background: linear-gradient(180deg, var(--contact-bg-2) 0%, var(--contact-bg) 100%);
+  box-shadow: var(--contact-shadow);
+  overflow: hidden;
+  padding: 22px 22px 26px;
+}
+
+.contactBg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10% 8%, rgba(255, 255, 255, 0.08), transparent 22%),
+    linear-gradient(
+      136deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.1) 16%,
+      rgba(255, 255, 255, 0.03) 28%,
+      rgba(255, 255, 255, 0) 40%
+    );
+  opacity: 0.72;
+}
+
+.contactTopbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.contactBrand {
+  min-width: 96px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--contact-radius-full);
+  background: var(--contact-surface);
+  color: #111111;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--contact-font);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  transition: background 180ms ease;
+}
+
+.contactBrand:hover,
+.contactBrand:focus-visible {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.contactMenuButton {
+  width: 50px;
+  height: 50px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--contact-surface-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.contactMenuButton:hover,
+.contactMenuButton:focus-visible {
+  background: #ffffff;
+}
+
+.contactMenuButton:active {
+  transform: translateY(1px);
+}
+
+.contactBrand:focus-visible,
+.contactMenuButton:focus-visible,
+.contactButton:focus-visible,
+.contactSocial:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.16);
+  outline-offset: 4px;
+}
+
+.contactMenuLines {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.contactMenuLines span {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: #676767;
+}
+
+.contactCenter {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 240px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.contactPrehead {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.contactPreheadLine {
+  width: 44px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.contactPreheadText {
+  font-family: "Times New Roman", Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1;
+  color: #a4a49f;
+}
+
+.contactTitle {
+  margin: 0;
+  font-family: var(--contact-font);
+  font-size: clamp(3.3rem, 8vw, 7.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  font-weight: 600;
+  color: #f3f3ef;
+  text-wrap: balance;
+}
+
+.contactDescription {
+  margin: 24px auto 0;
+  max-width: 660px;
+  font-family: var(--contact-font);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+  color: #c6c6c0;
+  text-wrap: pretty;
+}
+
+.contactButton {
+  margin-top: 34px;
+  text-decoration: none;
+  display: inline-flex;
+}
+
+.contactButtonOuter {
+  padding: 6px;
+  border-radius: var(--contact-radius-full);
+  background: rgba(82, 82, 82, 0.5);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+}
+
+.contactButtonInner {
+  min-height: 56px;
+  padding: 0 22px 0 24px;
+  border-radius: var(--contact-radius-full);
+  background: #111111;
+  color: #f7f7f3;
+  font-family: var(--contact-font);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.contactButton:hover .contactButtonInner,
+.contactButton:focus-visible .contactButtonInner {
+  background: #171717;
+}
+
+.contactButton:active .contactButtonInner {
+  transform: translateY(1px);
+}
+
+.contactButtonArrow {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.contactFooter {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.contactCopyright {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.contactFooterLine {
+  width: 120px;
+  height: 1px;
+  background: var(--contact-line);
+}
+
+.contactCopyrightText {
+  font-family: var(--contact-font);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--contact-text-muted);
+}
+
+.contactSocials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contactSocial {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--contact-outline);
+  color: var(--contact-text-soft);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.contactSocial:hover,
+.contactSocial:focus-visible {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.contactSocial:active {
+  transform: translateY(1px);
+}
+
+.contactSocial span {
+  font-family: var(--contact-font);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 1024px) {
+  .contactCtaSection {
+    padding: 18px 18px 24px;
+  }
+
+  .contactPanel {
+    min-height: 840px;
+    border-radius: 34px;
+    padding: 18px 18px 22px;
+  }
+
+  .contactCenter {
+    min-height: 620px;
+  }
+
+  .contactPrehead {
+    margin-bottom: 22px;
+  }
+
+  .contactDescription {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 640px) {
+  .contactCtaSection {
+    padding: 14px 12px 20px;
+  }
+
+  .contactPanel {
+    min-height: auto;
+    border-radius: 26px;
+    padding: 14px 14px 18px;
+  }
+
+  .contactBrand {
+    min-width: 88px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .contactMenuButton {
+    width: 46px;
+    height: 46px;
+  }
+
+  .contactCenter {
+    min-height: auto;
+    padding: 84px 0 72px;
+  }
+
+  .contactPrehead {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .contactPreheadLine {
+    width: 28px;
+  }
+
+  .contactPreheadText {
+    font-size: 16px;
+  }
+
+  .contactTitle {
+    font-size: clamp(2.5rem, 12vw, 4.4rem);
+    line-height: 0.98;
+  }
+
+  .contactDescription {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 320px;
+  }
+
+  .contactButton {
+    margin-top: 26px;
+  }
+
+  .contactButtonOuter {
+    padding: 5px;
+  }
+
+  .contactButtonInner {
+    min-height: 50px;
+    padding: 0 18px 0 20px;
+    font-size: 15px;
+    gap: 10px;
+  }
+
+  .contactFooter {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding-top: 8px;
+  }
+
+  .contactCopyright {
+    align-items: center;
+  }
+
+  .contactFooterLine {
+    width: 92px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactBrand,
+  .contactMenuButton,
+  .contactButtonInner,
+  .contactSocial {
+    transition: none;
+  }
+}
