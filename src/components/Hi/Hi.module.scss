@@ -1,13 +1,6 @@
-:root {
-  --about-bg: #ececec;
-  --about-surface: rgba(255, 255, 255, 0.78);
-  --about-surface-strong: rgba(255, 255, 255, 0.9);
-  --about-text: #111111;
-  --about-text-muted: #a7a7a7;
-  --about-shadow-soft: 0 12px 24px rgba(17, 17, 17, 0.05);
-  --about-radius-full: 999px;
-  --about-font: "DM Sans", "Helvetica Neue", Arial, sans-serif;
-}
+/* Tokens migrados para src/styles/base/_variables.scss (Rota A).
+   O bloco :root que ficava aqui vazava global — CSS Module nao escopa :root.
+   Os nomes --hi-* continuam validos como aliases. */
 
 .aboutNarrative {
   position: relative;
@@ -69,7 +62,7 @@
   font-style: italic;
   font-size: 18px;
   line-height: 1;
-  color: #686868;
+  color: #6b635c;
 }
 
 .narrativeText {

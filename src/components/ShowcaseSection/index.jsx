@@ -3,6 +3,7 @@ import { useRef } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useGSAP } from "@gsap/react"
+import { HANZO_EASE } from "../../utils/framerMotion"
 import * as styles from "./ShowcaseSection.module.scss"
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
@@ -78,12 +79,12 @@ export default function WorksShowcase() {
       })
 
       const intro = gsap.timeline({
-        defaults: { ease: "power2.out" },
+        defaults: { ease: HANZO_EASE },
         scrollTrigger: {
           trigger: rootRef.current,
-          start: "top 80%",
-          end: "top 28%",
-          scrub: 1,
+          start: "top 96%",
+          end: "top 24%",
+          scrub: 2.2,
         },
       })
 
@@ -136,24 +137,24 @@ export default function WorksShowcase() {
         )
 
       gsap.to(leftTrackRef.current, {
-        y: -140,
+        y: -72,
         ease: "none",
         scrollTrigger: {
           trigger: rootRef.current,
           start: "top bottom",
           end: "bottom top",
-          scrub: 1.8,
+          scrub: 3.6,
         },
       })
 
       gsap.to(rightTrackRef.current, {
-        y: -110,
+        y: -54,
         ease: "none",
         scrollTrigger: {
           trigger: rootRef.current,
           start: "top bottom",
           end: "bottom top",
-          scrub: 1.95,
+          scrub: 3.8,
         },
       })
 
@@ -165,7 +166,7 @@ export default function WorksShowcase() {
           trigger: rootRef.current,
           start: "top bottom",
           end: "bottom top",
-          scrub: 2,
+          scrub: 3.4,
         },
       })
 
@@ -176,7 +177,7 @@ export default function WorksShowcase() {
           trigger: rootRef.current,
           start: "top bottom",
           end: "bottom top",
-          scrub: 2.1,
+          scrub: 3.5,
         },
       })
     },

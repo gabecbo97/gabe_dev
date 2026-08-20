@@ -3,6 +3,7 @@ import { useRef } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useGSAP } from "@gsap/react"
+import { HANZO_EASE } from "../../utils/framerMotion"
 import * as styles from "./Hi.module.scss"
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
@@ -71,22 +72,22 @@ export default function AboutNarrative() {
         stagger: 0.08,
         scrollTrigger: {
           trigger: rootRef.current,
-          start: "top 72%",
-          end: "bottom 38%",
-          scrub: 1.1,
+          start: "top 82%",
+          end: "bottom 24%",
+          scrub: 2,
         },
       })
 
       gsap.to(chipRefs.current, {
         opacity: 1,
         y: 0,
-        ease: "power2.out",
+        ease: HANZO_EASE,
         stagger: 0.06,
         scrollTrigger: {
           trigger: rootRef.current,
-          start: "top 76%",
-          end: "top 42%",
-          scrub: 1,
+          start: "top 86%",
+          end: "top 28%",
+          scrub: 1.8,
         },
       })
 
@@ -98,7 +99,7 @@ export default function AboutNarrative() {
             trigger: rootRef.current,
             start: "top bottom",
             end: "bottom top",
-            scrub: 1.6,
+            scrub: 2.8,
           },
         })
       })

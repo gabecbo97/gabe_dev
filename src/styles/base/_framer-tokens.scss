@@ -1,0 +1,179 @@
+/* =============================================================================
+   TOKENS EXTRAÍDOS DO FRAMER — Hanzo
+   Fonte: https://dazzled-reassurance-302860.framer.app/
+   Extraído em 2026-08-13 · viewport 1435x1080 @2x · doc height 9473px
+   Valores medidos via getComputedStyle — não são aproximações.
+   O badge "Made in Framer / Remix for free" foi excluído da extração.
+   ============================================================================= */
+
+:root {
+  /* ---------------------------------------------------------------------------
+     COR — o Framer usa tokens com UUID; abaixo os valores reais mapeados
+     --------------------------------------------------------------------------- */
+
+  /* Superfícies
+     ATENÇÃO: o <body> NÃO é branco. A regra publicada é
+       :root body { background: #d9d9d9 }
+     O branco é a SUPERFÍCIE de conteúdo que fica por cima do canvas cinza.
+     Isso é uma decisão de design do template, não um detalhe. */
+  --fr-canvas:          #d9d9d9;  /* fundo do <body> — canvas cinza            */
+  --fr-bg:              #ffffff;  /* superfície de conteúdo sobre o canvas     */
+  --fr-surface-dark:    #262626;  /* seção "Intro" invertida (bloco escuro)    */
+  --fr-surface-muted:   #f5f5f5;  /* placeholder de imagem nos cards           */
+  --fr-overlay-10:      rgba(0, 0, 0, 0.10); /* chips, divisores leves         */
+
+  /* Texto */
+  --fr-text:            #000000;              /* 184 ocorrências — principal   */
+  --fr-text-muted:      rgba(0, 0, 0, 0.50);  /* 159 ocorrências — secundário  */
+  --fr-text-faint:      rgba(0, 0, 0, 0.25);  /* labels/legendas               */
+  --fr-text-invert:     #ffffff;
+  --fr-text-invert-50:  rgba(255, 255, 255, 0.50);
+  --fr-text-invert-30:  rgba(255, 255, 255, 0.30);
+
+  /* Acento — laranja. É a única cor saturada do template. */
+  --fr-accent:          #ff3700;  /* seleção de texto + links em destaque      */
+  --fr-accent-alt:      #ff2600;  /* variação usada em glow/shadow             */
+
+  /* Bordas */
+  --fr-line:            rgba(0, 0, 0, 0.25);
+  --fr-line-invert:     rgba(255, 255, 255, 1);
+
+  /* ---------------------------------------------------------------------------
+     TIPOGRAFIA
+     Duas famílias em uso real: Inter Display (títulos + corpo) e
+     Instrument Serif (só em 24px, itálico de destaque).
+     ATENÇÃO: o H1 do Framer é SANS (Inter Display 500), não serifa.
+     --------------------------------------------------------------------------- */
+  --fr-font-display: "Inter Display", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  --fr-font-body:    "Inter Display", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  --fr-font-serif:   "Instrument Serif", Georgia, serif;
+  --fr-font-mono:    "Fragment Mono", monospace;
+
+  /* Escala tipográfica — desktop. size / line-height / letter-spacing */
+  /* 80  →  92px (1.15)  −0.06em  w500   H1 hero                              */
+  /* 72  →  90px (1.25)  −0.06em  w400   H1 alternativo                       */
+  /* 48  →  67.2px (1.4) −0.04em  w400   H2                                   */
+  /* 44  →  61.6px (1.4) −0.04em  w700   H2 bold                              */
+  /* 32  →  44.8px (1.4) −0.04em  w400   H3                                   */
+  /* 24  →  38.4px (1.6) −0.02em  w400   lead / subtítulo                     */
+  /* 20  →  30px (1.5)   −0.02em  w400   corpo grande                         */
+  /* 16  →  27.2px (1.7)  normal  w400   CORPO PADRÃO (129 ocorrências)       */
+  /* 12  →  18px (1.5)    normal  w400   caption / label                      */
+
+  --fr-fs-h1:      80px;   --fr-lh-h1:      1.15;  --fr-ls-h1:     -0.06em;
+  --fr-fs-h1-alt:  72px;   --fr-lh-h1-alt:  1.25;  --fr-ls-h1-alt: -0.06em;
+  --fr-fs-h2:      48px;   --fr-lh-h2:      1.4;   --fr-ls-h2:     -0.04em;
+  --fr-fs-h3:      32px;   --fr-lh-h3:      1.4;   --fr-ls-h3:     -0.04em;
+  --fr-fs-lead:    24px;   --fr-lh-lead:    1.6;   --fr-ls-lead:   -0.02em;
+  --fr-fs-lg:      20px;   --fr-lh-lg:      1.5;   --fr-ls-lg:     -0.02em;
+  --fr-fs-body:    16px;   --fr-lh-body:    1.7;   --fr-ls-body:    normal;
+  --fr-fs-caption: 12px;   --fr-lh-caption: 1.5;   --fr-ls-caption: normal;
+
+  --fr-w-regular: 400;
+  --fr-w-medium:  500;   /* peso do H1 */
+  --fr-w-bold:    700;
+
+  /* OpenType: o template liga ss01 + dlig no Inter Display */
+  --fr-font-features: "ss01" on, "dlig" on;
+
+  /* ---------------------------------------------------------------------------
+     LAYOUT
+     --------------------------------------------------------------------------- */
+  --fr-container-max:  1440px;  /* teto do wrapper interno                     */
+  --fr-container-alt:  1366px;  /* variante usada em algumas seções            */
+  --fr-gutter:         48px;    /* padding lateral da seção (0px 48px)         */
+  --fr-section-y:      56px;    /* padding vertical de seção (56px 0px)        */
+  --fr-hero-pad:       180px 0 56px; /* hero tem topo maior (nav overlay)      */
+
+  /* Gaps recorrentes — a escala real é 4 / 8 / 10 / 12 / 16 / 24 / 28 / 36 / 48 */
+  --fr-gap-2:   4px;
+  --fr-gap-3:   8px;
+  --fr-gap-4:  10px;
+  --fr-gap-5:  12px;
+  --fr-gap-6:  16px;
+  --fr-gap-7:  24px;
+  --fr-gap-8:  28px;   /* gap padrão do .container                            */
+  --fr-gap-9:  36px;
+  --fr-gap-10: 48px;
+
+  /* ---------------------------------------------------------------------------
+     RAIO — 16px domina (77 ocorrências). 24px em cards maiores, 8px em chips.
+     Os valores gigantes (123–509px) são pills/avatares circulares.
+     --------------------------------------------------------------------------- */
+  --fr-radius-sm:   8px;
+  --fr-radius:     16px;
+  --fr-radius-lg:  24px;
+  --fr-radius-xl:  26px;
+  --fr-radius-pill: 999px;
+
+  /* ---------------------------------------------------------------------------
+     SOMBRA — o padrão do template é um "ring" branco + sombra deslocada.
+     --------------------------------------------------------------------------- */
+  --fr-shadow-card:
+    rgba(255, 255, 255, 0.25) 0 0 0 8px,
+    rgba(0, 0, 0, 0.10) 12px 16px 16px 0;
+
+  --fr-shadow-ring:
+    rgba(255, 255, 255, 0.25) 0 0 0 3px,
+    rgba(0, 0, 0, 0.10) 12px 16px 16px 0;
+
+  --fr-shadow-soft:
+    rgba(0, 0, 0, 0.29) 0 0.48px 1.25px -1.25px,
+    rgba(0, 0, 0, 0.25) 0 1.83px 4.76px -2.5px,
+    rgba(0, 0, 0, 0.10) 0 8px 20.8px -3.75px;
+
+  --fr-shadow-button:
+    rgba(0, 0, 0, 0.10) 0 2px 4px 0,
+    rgba(0, 0, 0, 0.05) 0 1px 0 0,
+    rgba(255, 255, 255, 0.15) 0 0 0 1px;
+
+  /* Glow laranja usado no elemento de destaque */
+  --fr-glow-accent:
+    rgba(255, 56, 0, 0.69) 0 0.62px 0.62px -0.7px,
+    rgba(255, 56, 0, 0.67) 0 1.70px 1.70px -1.4px,
+    rgba(255, 56, 0, 0.63) 0 3.72px 3.72px -2.1px;
+
+  /* ---------------------------------------------------------------------------
+     GRADIENTES recorrentes
+     --------------------------------------------------------------------------- */
+  /* fade-out vertical no fim de uma lista/coluna */
+  --fr-fade-bottom: linear-gradient(#fff 0%, #fff 83.93%, rgba(255, 255, 255, 0) 100%);
+  /* máscaras laterais do ticker/marquee */
+  --fr-fade-right:  linear-gradient(90deg,  rgba(84, 84, 84, 0) 0%, rgba(0, 0, 0, 0.5) 100%);
+  --fr-fade-left:   linear-gradient(270deg, rgba(84, 84, 84, 0) 0%, rgba(0, 0, 0, 0.5) 100%);
+
+  /* ---------------------------------------------------------------------------
+     SELEÇÃO DE TEXTO
+     --------------------------------------------------------------------------- */
+  --fr-selection-bg:   var(--fr-accent);
+  --fr-selection-text: #000000;
+}
+
+/* =============================================================================
+   BREAKPOINTS REAIS DO FRAMER
+   O Framer publica 3 faixas principais + 2 auxiliares.
+   ============================================================================= */
+$fr-bp-desktop: 1440px;  /* min-width: 1440px            → Desktop            */
+$fr-bp-tablet:   810px;  /* 810px – 1439.98px            → Tablet            */
+$fr-bp-phone:    809px;  /* max-width: 809.98px          → Phone             */
+
+/* Auxiliares vistos no CSS publicado */
+$fr-bp-aux-1200: 1199px; /* max-width: 1199px and min-width: 810px           */
+$fr-bp-aux-1024: 1023px; /* max-width: 1023px and min-width: 810px           */
+
+@mixin fr-phone   { @media (max-width: 809.98px) { @content; } }
+@mixin fr-tablet  { @media (min-width: 810px) and (max-width: 1439.98px) { @content; } }
+@mixin fr-desktop { @media (min-width: 1440px) { @content; } }
+
+/* =============================================================================
+   ANIMAÇÃO
+   O CSS publicado quase não tem transition — tudo é JS (Framer Motion,
+   via data-framer-appear-id + animator.animateAppearEffects).
+   Os únicos valores em CSS puro:
+   ============================================================================= */
+$fr-ease-snap:  cubic-bezier(0.2, 0, 0, 1);  /* transform 0.1s — hover rápido */
+$fr-fade-out:   0.4s ease-out;               /* opacity 0.4s ease-out         */
+
+/* 296 elementos com will-change: transform — o template promove camada
+   em praticamente todo bloco animado. Ao portar para GSAP, use
+   force3D: true / willChange para bater a mesma suavidade.            */

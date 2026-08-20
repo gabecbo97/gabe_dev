@@ -1,0 +1,61 @@
+/* Carrossel da caixinha do H1.
+   Vive dentro de .heroColorCard — por isso tudo é <span> com display block:
+   um <div> dentro de <h1> quebraria a semântica. */
+
+.carousel {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  cursor: grab;
+  touch-action: pan-x; /* deixa o scroll horizontal passar, captura o vertical */
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--surface-muted);
+}
+
+.carousel:active {
+  cursor: grabbing;
+}
+
+.carousel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.track {
+  display: block;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.slide {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

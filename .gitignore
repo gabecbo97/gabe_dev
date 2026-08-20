@@ -1,3 +1,12 @@
 node_modules/
 .cache/
 public
+
+# macOS
+.DS_Store
+
+# Artefatos da extração do Framer (~1.2 MB de JSON, só serviram de referência).
+# Os scripts de console ficam versionados — são úteis se precisar re-extrair.
+framer-extract.json
+framer-extract*.json
+framer-animations.json

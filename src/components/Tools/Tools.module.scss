@@ -1,0 +1,211 @@
+@use "../../styles/base/breakpoints" as bp;
+
+.tools {
+  padding: var(--section-y) 0;
+  background: var(--canvas);
+
+  @include bp.phone {
+    padding: 40px 0;
+  }
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @include bp.phone {
+    padding: 0 24px;
+  }
+}
+
+.label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--text-muted);
+
+  @include bp.phone {
+    font-size: 20px;
+  }
+}
+
+.title {
+  margin-top: var(--gap-3);
+  font-size: 48px;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  font-weight: var(--w-regular);
+  text-align: center;
+
+  @include bp.phone {
+    font-size: 28px;
+  }
+}
+
+/* Painel grande claro, como o bloco de pricing do original */
+.panel {
+  margin-top: 56px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-10);
+  padding: 48px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-muted);
+  will-change: transform;
+
+  @include bp.tablet {
+    padding: 36px;
+    gap: var(--gap-9);
+  }
+
+  @include bp.phone {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: var(--gap-7);
+    margin-top: 32px;
+  }
+}
+
+.panelLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background: var(--overlay-10);
+  gap: 4px;
+}
+
+.toggleButton {
+  border: 0;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.5;
+  transition: background 0.24s var(--ease-snap), color 0.24s var(--ease-snap);
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.toggleButtonActive {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.headline {
+  margin-top: var(--gap-8);
+  font-size: 48px;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  font-weight: var(--w-regular);
+
+  @include bp.phone {
+    font-size: 28px;
+  }
+}
+
+.lead {
+  margin-top: var(--gap-5);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.cta {
+  margin-top: auto;
+  padding-top: var(--gap-8);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-5);
+  min-height: 48px;
+  color: var(--text);
+  font-size: 16px;
+
+  &:hover {
+    color: var(--accent-ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+.ctaArrow {
+  transition: transform 0.24s var(--ease-snap);
+}
+
+.cta:hover .ctaArrow {
+  transform: translateX(4px);
+}
+
+.panelRight {
+  padding: 32px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  will-change: transform;
+
+  @include bp.phone {
+    padding: 24px;
+  }
+}
+
+.listTitle {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.list {
+  list-style: none;
+  margin: var(--gap-6) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-5);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-5);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.check {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 3.5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+}

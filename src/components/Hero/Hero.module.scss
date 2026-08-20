@@ -1,21 +1,6 @@
-:root {
-  --hero-bg: #ececec;
-  --hero-surface: rgba(255, 255, 255, 0.78);
-  --hero-surface-strong: rgba(255, 255, 255, 0.92);
-  --hero-text: #111111;
-  --hero-text-soft: #8b8b8b;
-  --hero-text-muted: #7a7a7a;
-  --hero-green: #46b96a;
-  --hero-orange: #ef6a1f;
-  --hero-border-soft: rgba(17, 17, 17, 0.08);
-  --hero-shadow-soft: 0 12px 30px rgba(17, 17, 17, 0.05);
-  --hero-shadow-card: 0 14px 28px rgba(17, 17, 17, 0.08);
-  --hero-radius-full: 999px;
-  --hero-radius-card: 28px;
-  --hero-max: 1520px;
-  --hero-content: 1280px;
-  --hero-font: "DM Sans", "Helvetica Neue", Arial, sans-serif;
-}
+/* Tokens migrados para src/styles/base/_variables.scss (Rota A).
+   O bloco :root que ficava aqui vazava global — CSS Module nao escopa :root.
+   Os nomes --hero-* continuam validos como aliases. */
 
 .hero {
   position: relative;
@@ -64,7 +49,7 @@
   padding: 0 18px;
   border-radius: var(--hero-radius-full);
   background: var(--hero-surface);
-  color: #5f5f5f;
+  color: #605954;
   font-family: var(--hero-font);
   font-size: 14px;
   font-weight: 500;
@@ -215,7 +200,7 @@
   width: clamp(132px, 14vw, 198px);
   height: clamp(82px, 8vw, 118px);
   padding: 10px;
-  background: linear-gradient(180deg, #232323 0%, #161616 100%);
+  background: linear-gradient(180deg, #262220 0%, #191614 100%);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -278,8 +263,8 @@
   min-height: 56px;
   padding: 0 22px 0 24px;
   border-radius: var(--hero-radius-full);
-  background: #111111;
-  color: #fafafa;
+  background: var(--accent);
+  color: var(--on-accent);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -297,7 +282,7 @@
 
 .heroPrimaryCta:hover,
 .heroPrimaryCta:focus-visible {
-  background: #1a1a1a;
+  background: var(--accent-hover);
 }
 
 .heroPrimaryCta:active {
@@ -305,7 +290,7 @@
 }
 
 .heroPrimaryCta:focus-visible {
-  outline: 2px solid rgba(17, 17, 17, 0.15);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -342,7 +327,7 @@
   overflow: hidden;
   border: 2px solid rgba(236, 236, 236, 1);
   box-shadow: 0 4px 10px rgba(17, 17, 17, 0.05);
-  background: #d9d9d9;
+  background: #dcd6ce;
 
   &:first-child {
     margin-left: 0;
@@ -361,7 +346,7 @@
   font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.02em;
-  color: #9b9b9b;
+  color: #9d958d;
 }
 
 @media (max-width: 1024px) {

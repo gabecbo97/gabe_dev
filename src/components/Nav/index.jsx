@@ -2,6 +2,7 @@ import * as React from "react"
 import { useRef, useState } from "react"
 import { gsap } from "gsap"
 import { useGSAP } from "@gsap/react"
+import { HANZO_EASE } from "../../utils/framerMotion"
 import * as styles from "./Nav.module.scss"
 
 gsap.registerPlugin(useGSAP)
@@ -59,7 +60,7 @@ export default function SiteHeader() {
         y: isOpen ? 0 : -10,
         x: isOpen ? 0 : 8,
         duration: 0.24,
-        ease: "power2.out",
+        ease: HANZO_EASE,
         pointerEvents: isOpen ? "auto" : "none",
       })
 
@@ -67,7 +68,7 @@ export default function SiteHeader() {
         rotate: isOpen ? 45 : 0,
         y: isOpen ? 0 : -4,
         duration: 0.22,
-        ease: "power2.out",
+        ease: HANZO_EASE,
         transformOrigin: "50% 50%",
       })
 
@@ -75,7 +76,7 @@ export default function SiteHeader() {
         rotate: isOpen ? -45 : 0,
         y: isOpen ? 0 : 4,
         duration: 0.22,
-        ease: "power2.out",
+        ease: HANZO_EASE,
         transformOrigin: "50% 50%",
       })
     },

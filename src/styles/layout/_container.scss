@@ -1,9 +1,46 @@
+@use "../base/breakpoints" as bp;
+
+/* Container do Hanzo: teto de 1440px com 48px de gutter lateral.
+   No Framer a seção externa leva `padding: 0 48px` e o wrapper interno
+   leva o max-width — por isso os dois seletores abaixo. */
+
 .container {
-  width: min(var(--container), calc(100% - 40px));
+  width: 100%;
+  max-width: var(--container);
   margin: 0 auto;
+  padding: 0 var(--gutter);
+
+  @include bp.phone {
+    padding: 0 24px;
+  }
+}
+
+.container--alt {
+  width: 100%;
+  max-width: var(--container-alt);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+
+  @include bp.phone {
+    padding: 0 24px;
+  }
 }
 
 .container--narrow {
-  width: min(760px, calc(100% - 40px));
+  width: 100%;
+  max-width: 760px;
   margin: 0 auto;
+  padding: 0 var(--gutter);
+
+  @include bp.phone {
+    padding: 0 24px;
+  }
+}
+
+/* Wrapper interno das seções — gap padrão do Framer é 28px */
+.container-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-8);
+  width: 100%;
 }

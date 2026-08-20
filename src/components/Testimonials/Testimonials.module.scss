@@ -1,0 +1,104 @@
+@use "../../styles/base/breakpoints" as bp;
+
+.testimonials {
+  padding: var(--section-y) 0 96px;
+  background: var(--canvas);
+
+  @include bp.phone {
+    padding: 40px 0 56px;
+  }
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 96px;
+
+  @include bp.phone {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 0 24px;
+  }
+}
+
+.item {
+  position: relative;
+  margin: 0;
+  max-width: 420px;
+  will-change: transform;
+}
+
+/* O segundo depoimento desce — no original eles não ficam alinhados */
+.itemOffset {
+  margin-top: 96px;
+  margin-left: auto;
+
+  @include bp.phone {
+    margin-top: 0;
+    margin-left: 0;
+  }
+}
+
+.mark {
+  position: absolute;
+  top: -12px;
+  right: 0;
+  font-family: var(--font-serif);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--text-faint);
+}
+
+.quote {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--text);
+
+  @include bp.phone {
+    font-size: 18px;
+  }
+}
+
+.author {
+  margin-top: var(--gap-7);
+  display: flex;
+  align-items: center;
+  gap: var(--gap-5);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--surface-dark);
+  color: var(--text-invert);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: var(--w-medium);
+}
+
+.authorText {
+  display: flex;
+  flex-direction: column;
+}
+
+.authorName {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.authorRole {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}

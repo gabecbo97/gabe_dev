@@ -1,26 +1,208 @@
+/* =============================================================================
+   TOKENS GLOBAIS — paleta Hanzo (Rota A)
+   Valores extraídos de dazzled-reassurance-302860.framer.app em 13/08/2026
+   via getComputedStyle. Ver _framer-tokens.scss para a referência anotada.
+
+   IMPORTANTE: este arquivo é a ÚNICA fonte de tokens do projeto.
+   Os blocos :root que existiam dentro de cada *.module.scss foram removidos —
+   `:root` em CSS Module não é escopado, vazava global e sobrescrevia tudo.
+   As variáveis antigas de cada componente viraram aliases no fim deste arquivo,
+   então nenhuma regra existente precisou ser reescrita.
+   ============================================================================= */
+
 :root {
-  --bg: #f6f2eb;
-  --surface: #fffdf9;
-  --surface-2: #efe8df;
-  --surface-3: #e6ddd2;
-  --text: #171512;
-  --muted: #625c54;
-  --line: #d6cec4;
-  --line-strong: #c7bdae;
-  --accent: #1f5f55;
-  --accent-2: #dbe7df;
-  --accent-text: #f7f7f2;
+  /* ---------------------------------------------------------------- COR ---- */
 
-  --container: 1120px;
+  /* Superfícies — neutros QUENTES.
+     O Hanzo usa cinza puro (#d9d9d9 / #fff / #000), que lido junto fica frio.
+     Aqui os neutros carregam o mesmo matiz do acento (~12° a 40°) com
+     saturação baixíssima (0.01–0.05). O olho lê como "quente" sem virar bege
+     nem rosa — é o mesmo truque do off-white do Claude. */
+  --canvas:        #ece7e1;  /* fundo do <body> — antes #d9d9d9 (cinza puro) */
+  --bg:            #fffefc;
+  --surface:       #fffefc;  /* branco quente — antes #ffffff              */
+  --surface-muted: #f4f0ea;
+  --surface-dark:  #1a1715;  /* quase-preto quente — antes #262626         */
 
-  --radius-sm: 14px;
-  --radius-md: 22px;
-  --radius-lg: 32px;
-  --radius-xl: 40px;
+  /* Texto — quase-preto quente, não preto puro (15.3:1 no canvas, AAA) */
+  --text:          #14110f;
+  --text-muted:    rgba(20, 17, 15, 0.55);
+  --text-faint:    rgba(20, 17, 15, 0.3);
+  --text-invert:   #fffefc;
+  --text-invert-50: rgba(255, 254, 252, 0.55);
+  --text-invert-30: rgba(255, 254, 252, 0.32);
 
-  --shadow-sm: 0 10px 30px rgba(17, 15, 12, 0.04);
-  --shadow-md: 0 18px 50px rgba(17, 15, 12, 0.06);
+  /* ---------------------------------------------------------------
+     ACENTO — a identidade. Poucos lugares, sempre os mesmos.
+     Regra de uso (ditada pelo contraste, não por gosto):
+       --accent      preenchimentos, dots, réguas, focus ring, texto GRANDE
+       --accent-ink  texto PEQUENO (o #FF3601 puro dá 3.58:1, reprova em AA)
+       --on-accent   o que vai EM CIMA do laranja (5.21:1, passa AA)
+     --------------------------------------------------------------- */
+  --accent:       #ff3601;
+  --accent-hover: #e63000;
+  --accent-ink:   #d42c00;              /* 5.01:1 sobre surface — AA     */
+  --accent-soft:  rgba(255, 54, 1, 0.1);  /* fundo tingido               */
+  --accent-line:  rgba(255, 54, 1, 0.32);
+  --on-accent:    #13100f;              /* texto sobre o laranja         */
 
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Instrument Serif", Georgia, serif;
+  /* Linhas e overlays */
+  --line:          rgba(20, 17, 15, 0.22);
+  --line-soft:     rgba(20, 17, 15, 0.1);
+  --line-invert:   rgba(255, 254, 252, 0.25);
+  --overlay-10:    rgba(20, 17, 15, 0.1);
+
+  /* --------------------------------------------------------- TIPOGRAFIA ---- */
+  /* Inter com eixo óptico (opsz). O Framer usa "Inter Display", que é o corte
+     óptico grande do Inter v4 — no Google Fonts isso vem pelo eixo opsz, não
+     como família separada. opsz 32 ≈ Inter Display. */
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif:   "Instrument Serif", Georgia, serif;
+  --font-mono:    "Fragment Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --font-features: "ss01" on, "dlig" on;
+
+  --w-regular: 400;
+  --w-medium:  500;
+  --w-bold:    700;
+
+  /* ------------------------------------------------------------ LAYOUT ---- */
+  --container:     1440px;
+  --container-alt: 1366px;
+  --gutter:        48px;
+  --section-y:     56px;
+
+  /* Escala de espaçamento real do Framer (tem 10 e 28 — não é escala de 8 pura) */
+  --gap-2:   4px;
+  --gap-3:   8px;
+  --gap-4:  10px;
+  --gap-5:  12px;
+  --gap-6:  16px;
+  --gap-7:  24px;
+  --gap-8:  28px;
+  --gap-9:  36px;
+  --gap-10: 48px;
+
+  /* -------------------------------------------------------------- RAIO ---- */
+  --radius-sm:   8px;
+  --radius:     16px;
+  --radius-lg:  24px;
+  --radius-xl:  26px;
+  --radius-full: 999px;
+
+  /* ------------------------------------------------------------ SOMBRA ---- */
+  /* A assinatura do Hanzo: anel branco + sombra DESLOCADA (12px 16px),
+     não centrada. É o que diferencia visualmente do padrão comum. */
+  --shadow-card:
+    rgba(255, 254, 252, 0.25) 0 0 0 8px,
+    rgba(20, 17, 15, 0.1) 12px 16px 16px 0;
+
+  --shadow-ring:
+    rgba(255, 254, 252, 0.25) 0 0 0 3px,
+    rgba(20, 17, 15, 0.1) 12px 16px 16px 0;
+
+  --shadow-soft:
+    rgba(20, 17, 15, 0.29) 0 0.48px 1.25px -1.25px,
+    rgba(20, 17, 15, 0.25) 0 1.83px 4.76px -2.5px,
+    rgba(20, 17, 15, 0.1) 0 8px 20.8px -3.75px;
+
+  --shadow-button:
+    rgba(20, 17, 15, 0.1) 0 2px 4px 0,
+    rgba(20, 17, 15, 0.05) 0 1px 0 0,
+    rgba(255, 254, 252, 0.15) 0 0 0 1px;
+
+  --glow-accent:
+    rgba(255, 54, 1, 0.69) 0 0.62px 0.62px -0.7px,
+    rgba(255, 54, 1, 0.67) 0 1.7px 1.7px -1.4px,
+    rgba(255, 54, 1, 0.63) 0 3.72px 3.72px -2.1px;
+
+  /* -------------------------------------------------------- GRADIENTES ---- */
+  --fade-bottom: linear-gradient(#fffefc 0%, #fffefc 83.93%, rgba(255, 254, 252, 0) 100%);
+  --fade-right:  linear-gradient(90deg,  rgba(84, 80, 76, 0) 0%, rgba(20, 17, 15, 0.5) 100%);
+  --fade-left:   linear-gradient(270deg, rgba(84, 80, 76, 0) 0%, rgba(20, 17, 15, 0.5) 100%);
+
+  /* ---------------------------------------------------------- ANIMAÇÃO ---- */
+  --ease-snap: cubic-bezier(0.2, 0, 0, 1);  /* único easing em CSS no Hanzo */
+  --dur-snap:  0.1s;
+  --dur-fade:  0.4s;
+
+  /* ===========================================================================
+     CAMADA DE COMPATIBILIDADE
+     Os nomes que cada componente já usava, repontados para os tokens acima.
+     Isso evita reescrever ~36KB de regras. Ao refatorar um componente,
+     troque as chamadas por tokens globais e apague o alias correspondente.
+     =========================================================================== */
+
+  /* --- Nav ---------------------------------------------------------------- */
+  --header-bg:          var(--bg);
+  --surface-soft:       rgba(255, 254, 252, 0.76);
+  --surface-soft-strong: rgba(255, 254, 252, 0.9);
+  --surface-panel:      var(--surface);
+  --text-primary:       var(--text);
+  --text-accent:        var(--accent);
+  --icon-color:         var(--text-muted);
+  --border-soft:        var(--line-soft);
+  --focus-ring:         var(--accent);
+  --radius-panel:       var(--radius-lg);
+  --header-max:         var(--container);
+  --panel-width:        360px;
+  --font-ui:            var(--font-body);
+
+  /* --- Hero --------------------------------------------------------------- */
+  --hero-bg:            var(--canvas);
+  --hero-surface:       rgba(255, 254, 252, 0.78);
+  --hero-surface-strong: rgba(255, 254, 252, 0.92);
+  --hero-text:          var(--text);
+  --hero-text-soft:     var(--text-muted);
+  --hero-text-muted:    var(--text-muted);
+  --hero-green:         var(--accent);
+  --hero-orange:        var(--accent);
+  --hero-border-soft:   var(--line-soft);
+  --hero-shadow-soft:   var(--shadow-soft);
+  --hero-shadow-card:   var(--shadow-card);
+  --hero-radius-full:   var(--radius-full);
+  --hero-radius-card:   var(--radius-lg);
+  --hero-max:           var(--container);
+  --hero-content:       var(--container);
+  --hero-font:          var(--font-display);
+
+  /* --- Hi / About --------------------------------------------------------- */
+  --about-bg:             var(--canvas);
+  --about-surface:        rgba(255, 254, 252, 0.78);
+  --about-surface-strong: rgba(255, 254, 252, 0.9);
+  --about-text:           var(--text);
+  --about-text-muted:     var(--text-muted);
+  --about-shadow-soft:    var(--shadow-soft);
+  --about-radius-full:    var(--radius-full);
+  --about-font:           var(--font-display);
+
+  /* --- ShowcaseSection ---------------------------------------------------- */
+  --works-bg:           var(--canvas);
+  --works-frame:        var(--surface-dark);
+  --works-frame-2:      #222222;
+  --works-white:        var(--surface);
+  --works-text:         var(--text);
+  --works-shadow:       var(--shadow-card);
+  --works-shadow-soft:  var(--shadow-soft);
+  --works-radius-frame: var(--radius-lg);
+  --works-radius-card:  var(--radius);
+  --works-radius-full:  var(--radius-full);
+  --works-font:         var(--font-display);
+  --works-max:          var(--container);
+
+  /* --- Contact ------------------------------------------------------------ */
+  --contact-bg:             var(--surface-dark);
+  --contact-bg-2:           #1a1a1a;
+  --contact-surface:        rgba(255, 254, 252, 0.82);
+  --contact-surface-strong: rgba(255, 254, 252, 0.94);
+  --contact-text:           var(--text-invert);
+  --contact-text-soft:      var(--text-invert-50);
+  --contact-text-muted:     var(--text-invert-30);
+  --contact-line:           rgba(255, 254, 252, 0.12);
+  --contact-outline:        rgba(255, 254, 252, 0.1);
+  --contact-radius-panel:   var(--radius-lg);
+  --contact-radius-full:    var(--radius-full);
+  --contact-shadow:         var(--shadow-card);
+  --contact-font:           var(--font-display);
 }

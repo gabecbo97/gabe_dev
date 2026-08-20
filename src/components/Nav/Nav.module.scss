@@ -1,20 +1,6 @@
-:root {
-  --header-bg: #ececec;
-  --surface-soft: rgba(255, 255, 255, 0.76);
-  --surface-soft-strong: rgba(255, 255, 255, 0.9);
-  --surface-panel: rgba(250, 249, 247, 0.96);
-  --text-primary: #111111;
-  --text-accent: #ef6a1f;
-  --icon-color: #6f6f6f;
-  --border-soft: rgba(17, 17, 17, 0.08);
-  --shadow-soft: 0 10px 30px rgba(17, 17, 17, 0.04);
-  --focus-ring: rgba(17, 17, 17, 0.14);
-  --radius-full: 999px;
-  --radius-panel: 32px;
-  --header-max: 1520px;
-  --panel-width: 360px;
-  --font-ui: "Inter", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-}
+/* Tokens migrados para src/styles/base/_variables.scss (Rota A).
+   O bloco :root que ficava aqui vazava global — CSS Module nao escopa :root.
+   Os nomes --nav-* continuam validos como aliases. */
 
 .siteHeader {
   position:fixed;
@@ -129,7 +115,7 @@
   width: 18px;
   height: 1.5px;
   border-radius: 999px;
-  background: #6b6b6b;
+  background: #6e665f;
   transform: translate(-50%, -50%);
 }
 
@@ -178,10 +164,10 @@
 }
 
 .siteMenuLinkAccent {
-  color: var(--text-accent);
+  color: var(--accent-ink); /* texto pequeno: o #ff3601 puro reprova em AA */
 
   &:hover {
-    opacity: 0.88;
+    color: var(--accent);
   }
 }
 
@@ -198,7 +184,7 @@
   border-radius: 50%;
   border: 1px solid rgba(17, 17, 17, 0.08);
   background: rgba(255, 255, 255, 0.92);
-  color: #171717;
+  color: var(--surface-dark);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -209,7 +195,7 @@
     transform 180ms ease;
 
   &:hover {
-    background: #ffffff;
+    background: var(--surface);
     border-color: rgba(17, 17, 17, 0.12);
   }
 

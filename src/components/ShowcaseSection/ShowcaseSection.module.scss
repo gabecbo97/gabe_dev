@@ -1,17 +1,6 @@
-:root {
-  --works-bg: #ececec;
-  --works-frame: #1b1b1b;
-  --works-frame-2: #222222;
-  --works-white: #ffffff;
-  --works-text: #111111;
-  --works-shadow: 0 22px 56px rgba(17, 17, 17, 0.1);
-  --works-shadow-soft: 0 14px 30px rgba(0, 0, 0, 0.12);
-  --works-radius-frame: 42px;
-  --works-radius-card: 32px;
-  --works-radius-full: 999px;
-  --works-font: "DM Sans", "Helvetica Neue", Arial, sans-serif;
-  --works-max: 1520px;
-}
+/* Tokens migrados para src/styles/base/_variables.scss (Rota A).
+   O bloco :root que ficava aqui vazava global — CSS Module nao escopa :root.
+   Os nomes --showcasesection-* continuam validos como aliases. */
 
 .worksShowcase {
   position: relative;
@@ -80,7 +69,7 @@
 }
 
 .toneSoft {
-  background: linear-gradient(180deg, #323232 0%, #262626 100%);
+  background: linear-gradient(180deg, #35302c 0%, #292420 100%);
   min-height: 292px;
 
   .cardMediaPlaceholder {
@@ -151,8 +140,8 @@
   min-height: 56px;
   padding: 0 24px;
   border-radius: var(--works-radius-full);
-  background: #111111;
-  color: #f8f8f8;
+  background: var(--text);
+  color: var(--text-invert);
   font-family: var(--works-font);
   font-size: 18px;
   font-weight: 500;
@@ -196,7 +185,7 @@
 .folderTab {
   position: absolute;
   left: 0;
-  background: #111111;
+  background: var(--text);
   border-radius: 4px;
 }
 

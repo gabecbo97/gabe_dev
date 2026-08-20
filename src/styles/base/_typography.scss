@@ -1,7 +1,55 @@
+@use "./breakpoints" as bp;
+
+/* =============================================================================
+   TIPOGRAFIA — escala Hanzo (Rota A)
+
+   Valores medidos nos TRÊS breakpoints, resolvidos a partir dos presets
+   .framer-styles-preset-* no CSS publicado. Não há interpolação aqui.
+
+   preset     papel          desktop ≥1440    tablet 810–1439   phone ≤809
+   ---------------------------------------------------------------------------
+   wd4756     H1 hero        108px / 1.15     80px / 1.15       44px / 1.25
+   1wsib10    H1 leve        72px  / 1.25     (herda desktop)   44px / 1.25
+   1ytb7ki    H2             48px  / 1.4      (herda desktop)   28px / 1.4
+   zqfxam     lead           24px  / 1.6      (herda desktop)   18px / 1.6
+   1ihf1r3    corpo grande   20px  / 1.5      (herda desktop)   18px / 1.5
+   21ogod     corpo          16px  / 1.7      (igual)           (igual)
+   87dgnc     caption        12px  / 1.5      (igual)           (igual)
+   10ljhlf    serifa itálica 24px  / 1.2      (igual)           (igual)
+
+   Letter-spacing escala com o tamanho: −0.06em nos títulos, −0.04em no H2,
+   −0.02em nos intermediários, 0 no corpo.
+
+   Sobre o peso: os presets declaram 400, mas o H1 renderiza w500 em 40 dos
+   47 elementos medidos (há um override em cima do preset). O valor computado
+   manda, então usamos 500 no h1.
+
+   Nota: 32px (h3) não vem de preset — é estilo de componente, medido 18x no
+   desktop. Mapeado para 28px no phone junto com o H2, que é para onde os
+   dois convergem na medição.
+   ============================================================================= */
+
+html,
+body {
+  background: var(--canvas);
+}
+
 body {
   font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: normal;
+  color: var(--text);
+  font-feature-settings: var(--font-features);
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 h1,
@@ -13,33 +61,160 @@ p {
 }
 
 h1,
-h2 {
+h2,
+h3,
+h4 {
   font-family: var(--font-display);
-  font-weight: 400;
+  color: var(--text);
+  text-wrap: balance;
+  /* opsz 32 aproxima o corte "Inter Display" que o Framer usa nos títulos */
+  font-variation-settings: "opsz" 32;
 }
 
+/* --- H1 — preset wd4756 -------------------------------------------------- */
 h1 {
-  font-size: clamp(52px, 8vw, 104px);
-  line-height: 0.92;
-  letter-spacing: -0.04em;
-}
-
-h2 {
-  font-size: clamp(34px, 5vw, 60px);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-}
-
-h3 {
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: 108px;
   line-height: 1.15;
-  letter-spacing: -0.03em;
-  font-weight: 600;
+  letter-spacing: -0.06em;
+  font-weight: var(--w-medium);
+
+  @include bp.tablet {
+    font-size: 80px;
+    line-height: 1.15;
+  }
+
+  @include bp.phone {
+    font-size: 44px;
+    line-height: 1.25;
+  }
 }
 
+/* Variante leve do H1 — preset 1wsib10 (peso 300, 72px) */
+.h1-light {
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 1.25;
+  letter-spacing: -0.06em;
+  font-weight: 300;
+
+  @include bp.phone {
+    font-size: 44px;
+  }
+}
+
+/* --- H2 — preset 1ytb7ki ------------------------------------------------- */
+h2 {
+  font-size: 48px;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  font-weight: var(--w-regular);
+
+  @include bp.phone {
+    font-size: 28px;
+  }
+}
+
+/* --- H3 — estilo de componente (não é preset) ---------------------------- */
+h3 {
+  font-size: 32px;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  font-weight: var(--w-regular);
+
+  @include bp.phone {
+    font-size: 28px;
+  }
+}
+
+/* --- lead / H4 — preset zqfxam ------------------------------------------- */
+h4,
+.lead {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  font-weight: var(--w-regular);
+
+  @include bp.phone {
+    font-size: 18px;
+  }
+}
+
+.lead {
+  color: var(--text-muted);
+}
+
+/* --- corpo grande — preset 1ihf1r3 --------------------------------------- */
+.text-lg {
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+
+  @include bp.phone {
+    font-size: 18px;
+  }
+}
+
+/* --- corpo — preset 21ogod (não muda em nenhum breakpoint) --------------- */
 p {
-  font-size: 17px;
-  line-height: 1.75;
-  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: normal;
+  color: var(--text-muted);
   max-width: 68ch;
+}
+
+/* --- caption — preset 87dgnc (não muda) ---------------------------------- */
+.caption {
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  color: var(--text-muted);
+}
+
+/* --- serifa — preset 10ljhlf --------------------------------------------
+   Único papel da Instrument Serif no Hanzo: destaque itálico em 24px.
+   Não muda em nenhum breakpoint.                                          */
+.serif-accent {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-style: italic;
+  font-weight: var(--w-regular);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--dur-fade) ease-out;
+}
+
+a:hover {
+  color: var(--accent-ink);
+}
+
+/* Marca de identidade: texto grande pode usar o laranja puro (passa AA em
+   18.66px+). Abaixo disso use .accent-ink. */
+.accent {
+  color: var(--accent);
+}
+
+.accent-ink {
+  color: var(--accent-ink);
+}
+
+/* Grifo tingido — fundo suave sem perder legibilidade */
+.accent-mark {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-sm);
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
 }

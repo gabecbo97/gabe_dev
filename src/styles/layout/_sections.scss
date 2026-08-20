@@ -1,13 +1,71 @@
+@use "../base/breakpoints" as bp;
+
+/* Ritmo vertical do Hanzo: 56px de padding por seção (não 96px).
+   O hero é a exceção — 180px no topo por causa da nav sobreposta. */
+
 .section {
-  padding: 96px 0;
+  padding: var(--section-y) 0;
+
+  @include bp.phone {
+    padding: 40px 0;
+  }
 }
 
+.section--hero {
+  padding: 180px 0 var(--section-y);
+
+  @include bp.phone {
+    padding: 120px 0 40px;
+  }
+}
+
+/* Seção invertida — o bloco "Intro" do Hanzo usa #262626 */
+.section--dark {
+  background: var(--surface-dark);
+  color: var(--text-invert);
+
+  p {
+    color: var(--text-invert-50);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--text-invert);
+  }
+}
+
+/* No original os rótulos de seção ("Our Process, Explained", "Our Projects",
+   "Pricing", "FAQ") são Instrument Serif ITÁLICA em 24px — é o único papel
+   da serifa no site inteiro. Confirmado no vídeo e no preset 10ljhlf. */
 .section-label {
-  display: inline-block;
-  margin-bottom: 18px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-3);
+  margin-bottom: var(--gap-6);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 24px;
+  font-weight: var(--w-regular);
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+/* O gesto de identidade: uma régua laranja curta antes do label.
+   Aparece em toda seção, sempre igual — é isso que faz cor virar marca
+   em vez de enfeite. */
+.section-label::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  flex: 0 0 auto;
+}
+
+/* Na seção invertida a régua continua laranja — contraste sobra */
+.section--dark .section-label {
+  color: var(--text-invert-50);
 }

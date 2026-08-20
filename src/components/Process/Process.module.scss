@@ -1,0 +1,134 @@
+@use "../../styles/base/breakpoints" as bp;
+
+.process {
+  position: relative;
+  padding: var(--section-y) 0;
+  background: var(--canvas);
+
+  @include bp.phone {
+    padding: 40px 0;
+  }
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  @include bp.phone {
+    padding: 0 24px;
+  }
+}
+
+/* Rótulo em serifa itálica — é o papel da Instrument Serif no original */
+.label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--text-muted);
+
+  @include bp.phone {
+    font-size: 20px;
+  }
+}
+
+.title {
+  margin-top: var(--gap-3);
+  font-size: 48px;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  font-weight: var(--w-regular);
+
+  @include bp.phone {
+    font-size: 28px;
+  }
+}
+
+.cards {
+  list-style: none;
+  margin: 64px 0 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-7);
+
+  @include bp.tablet {
+    gap: var(--gap-6);
+  }
+
+  @include bp.phone {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 40px;
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 300px;
+  padding: 32px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  text-align: left;
+  will-change: transform;
+
+  @include bp.phone {
+    min-height: 0;
+    padding: 24px;
+  }
+}
+
+.number {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text-faint);
+}
+
+.cardBody {
+  margin-top: auto;
+  padding-top: 48px;
+}
+
+.cardTitle {
+  font-size: 24px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  font-weight: var(--w-medium);
+  color: var(--text);
+}
+
+.cardText {
+  margin-top: var(--gap-5);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: none;
+}
+
+/* Conector pontilhado entre os cards — some no mobile, onde eles empilham */
+.connector {
+  position: absolute;
+  top: 34%;
+  right: -18%;
+  width: 32%;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+
+  @include bp.phone {
+    display: none;
+  }
+}

@@ -1,0 +1,45 @@
+/* =============================================================================
+   BREAKPOINTS — os do Framer, medidos no CSS publicado do Hanzo.
+
+   O corte em 810px é característico do Framer, não é convenção (768/1024).
+   Se você usar 768 os layouts vão quebrar em pontos diferentes do original.
+   ============================================================================= */
+
+$bp-phone:   809.98px;  // max-width  → Phone
+$bp-tablet:  810px;     // min-width  → Tablet
+$bp-desktop: 1440px;    // min-width  → Desktop
+
+// Auxiliares que o Framer publica dentro da faixa tablet
+$bp-aux-1200: 1199px;
+$bp-aux-1024: 1023px;
+
+@mixin phone {
+  @media (max-width: 809.98px) { @content; }
+}
+
+@mixin tablet {
+  @media (min-width: 810px) and (max-width: 1439.98px) { @content; }
+}
+
+@mixin desktop {
+  @media (min-width: 1440px) { @content; }
+}
+
+// "tablet para baixo" — o caso mais comum na prática
+@mixin below-desktop {
+  @media (max-width: 1439.98px) { @content; }
+}
+
+// Auxiliares
+@mixin below-1200 {
+  @media (max-width: 1199px) and (min-width: 810px) { @content; }
+}
+
+@mixin below-1024 {
+  @media (max-width: 1023px) and (min-width: 810px) { @content; }
+}
+
+// Respeita quem pediu menos movimento
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) { @content; }
+}

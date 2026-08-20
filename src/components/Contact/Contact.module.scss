@@ -1,32 +1,24 @@
-:root {
-  --contact-bg: #0f0f0f;
-  --contact-bg-2: #161616;
-  --contact-surface: rgba(255, 255, 255, 0.82);
-  --contact-surface-strong: rgba(255, 255, 255, 0.94);
-  --contact-text: #f4f4f2;
-  --contact-text-soft: #d7d7d2;
-  --contact-text-muted: #a3a39d;
-  --contact-line: rgba(255, 255, 255, 0.12);
-  --contact-outline: rgba(255, 255, 255, 0.1);
-  --contact-radius-panel: 42px;
-  --contact-radius-full: 999px;
-  --contact-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
-  --contact-font: "DM Sans", "Helvetica Neue", Arial, sans-serif;
-}
+/* Tokens migrados para src/styles/base/_variables.scss (Rota A).
+   O bloco :root que ficava aqui vazava global — CSS Module nao escopa :root.
+   Os nomes --contact-* continuam validos como aliases. */
 
 .contactCtaSection {
-  background: #ececec;
-  padding: 20px 24px 28px;
+  background: var(--canvas);
+  padding: 0;
 }
 
+/* Full-bleed: sem raio, sem margem, ocupando a altura toda da janela.
+   100svh em vez de 100vh para não brigar com a barra do navegador no mobile. */
 .contactPanel {
   position: relative;
-  min-height: min(920px, 94vh);
-  border-radius: var(--contact-radius-panel);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 0;
   background: linear-gradient(180deg, var(--contact-bg-2) 0%, var(--contact-bg) 100%);
-  box-shadow: var(--contact-shadow);
   overflow: hidden;
-  padding: 22px 22px 26px;
+  padding: 56px var(--gutter);
 }
 
 .contactBg {
@@ -59,7 +51,7 @@
   padding: 0 18px;
   border-radius: var(--contact-radius-full);
   background: var(--contact-surface);
-  color: #111111;
+  color: var(--text);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -93,7 +85,7 @@
 
 .contactMenuButton:hover,
 .contactMenuButton:focus-visible {
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .contactMenuButton:active {
@@ -119,7 +111,7 @@
   width: 16px;
   height: 1.5px;
   border-radius: 999px;
-  background: #676767;
+  background: #6a625b;
 }
 
 .contactCenter {
@@ -153,7 +145,7 @@
   font-style: italic;
   font-size: 18px;
   line-height: 1;
-  color: #a4a49f;
+  color: #a69d94;
 }
 
 .contactTitle {
@@ -163,7 +155,7 @@
   line-height: 0.95;
   letter-spacing: -0.06em;
   font-weight: 600;
-  color: #f3f3ef;
+  color: var(--text-invert);
   text-wrap: balance;
 }
 
@@ -174,14 +166,73 @@
   font-size: clamp(1rem, 1.4vw, 1.2rem);
   line-height: 1.65;
   letter-spacing: -0.02em;
-  color: #c6c6c0;
+  color: #c8c0b6;
   text-wrap: pretty;
 }
 
+.contactActions {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-6);
+  flex-wrap: wrap;
+}
+
 .contactButton {
-  margin-top: 34px;
   text-decoration: none;
   display: inline-flex;
+  align-items: center;
+  gap: var(--gap-5);
+  min-height: 56px;
+  padding: 0 26px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: var(--w-medium);
+  letter-spacing: -0.02em;
+  transition: background 0.24s var(--ease-snap), color 0.24s var(--ease-snap),
+    transform 0.24s var(--ease-snap);
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+/* WhatsApp leva o acento — é a ação principal */
+.contactButtonPrimary {
+  background: var(--accent);
+  color: var(--on-accent);
+
+  &:hover {
+    background: var(--accent-hover);
+  }
+}
+
+/* LinkedIn fica secundário, no vidro claro sobre o escuro */
+.contactButtonSecondary {
+  background: rgba(255, 254, 252, 0.1);
+  color: var(--text-invert);
+  border: 1px solid rgba(255, 254, 252, 0.18);
+
+  &:hover {
+    background: rgba(255, 254, 252, 0.16);
+  }
+}
+
+.contactButtonIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contactTitleSoft {
+  color: var(--text-invert-50);
 }
 
 .contactButtonOuter {
@@ -195,8 +246,8 @@
   min-height: 56px;
   padding: 0 22px 0 24px;
   border-radius: var(--contact-radius-full);
-  background: #111111;
-  color: #f7f7f3;
+  background: var(--text);
+  color: var(--text-invert);
   font-family: var(--contact-font);
   font-size: 16px;
   font-weight: 500;
@@ -211,7 +262,7 @@
 
 .contactButton:hover .contactButtonInner,
 .contactButton:focus-visible .contactButtonInner {
-  background: #171717;
+  background: var(--surface-dark);
 }
 
 .contactButton:active .contactButtonInner {
